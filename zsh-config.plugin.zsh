@@ -69,7 +69,12 @@ zstyle :zle:edit-command-line editor $EDITOR
 bindkey '^X^E' edit-command-line
 # btw, press ESC RET can wrap newline without evaluation
 
-# an arch-style prompt
+# some simple prompt themes
+function set-prompt:arch-mint() {
+  PROMPT="%B%(?.%F{green}<.%F{red}%?)%F{white}%~ %B%F{cyan}%#%b%f%k "
+  RPROMPT=
+}
+
 function set-prompt:arch-sky() {
   local source_ip
   local sink_ip
@@ -90,8 +95,6 @@ function set-prompt:arch-sky() {
   )
   RPROMPT=${components[@]}
 }
-
-set-prompt:arch-sky
 
 # note that the ip addresses shown in RPROMPT are static, if you want
 # it to be dynamic, uncomment these 2 lines to add a precmd hook.
